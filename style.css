@@ -1,0 +1,822 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================
+   1. VARIABLES & RESET
+   ========================================================== */
+:root {
+  --bg: #101012;
+  --panel: #19191c;
+  --paper: #ecebed;
+  --muted: #a5a3a8;
+  --line: #454449;
+  --serif: Georgia, serif;
+  --display: 'Barlow Condensed', Impact, sans-serif;
+  --body: 'Manrope', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--body);
+  overflow-x: hidden;
+}
+
+/* Noise overlay */
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+
+/* ==========================================================
+   2. GLOBAL UTILITIES
+   ========================================================== */
+.eyebrow {
+  font: 11px var(--mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.display {
+  font: 900 clamp(4rem, 12vw, 12rem)/.82 var(--display);
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  margin: 22px 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  margin: 28px 0;
+}
+
+.kicker {
+  font: 11px var(--mono);
+  letter-spacing: .13em;
+  color: #aaa;
+}
+
+.chapter-number {
+  position: absolute;
+  right: 7vw;
+  top: 130px;
+  font: 10px var(--mono);
+  color: #777;
+  letter-spacing: .18em;
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .9s var(--ease),
+    transform .9s var(--ease);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ==========================================================
+   3. TOPBAR, PROGRESS & TO-TOP BUTTON
+   ========================================================== */
+.topbar {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 4.5vw;
+  background: linear-gradient(#101012f2, #101012b8, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  font: 600 12px var(--mono);
+  letter-spacing: .16em;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 23px;
+}
+
+.topbar nav a {
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+  color: #c6c4c8;
+  transition: color .25s;
+}
+
+.topbar nav a:hover {
+  color: white;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: #eee;
+  z-index: 30;
+}
+
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 18;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #777;
+  border-radius: 50%;
+  background: #151518;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+}
+
+.to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+/* ==========================================================
+   4. SECTION BASE
+   ========================================================== */
+section {
+  position: relative;
+  padding: 125px 8vw 100px;
+  min-height: 90vh;
+  border-bottom: 1px solid #ffffff14;
+  overflow: hidden;
+}
+
+
+/* ==========================================================
+   5. HOME
+   ========================================================== */
+#home {
+  min-height: 100vh;
+  padding-top: 18vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-meta {
+  position: absolute;
+  top: 120px;
+  right: 8vw;
+  text-align: right;
+  font: 11px var(--mono);
+  letter-spacing: .12em;
+  line-height: 1.9;
+  color: #aaa;
+}
+
+.hero-title {
+  font: 900 clamp(6rem, 21vw, 21rem)/.72 var(--display);
+  letter-spacing: -.055em;
+  margin: 32px 0 26px;
+  white-space: nowrap;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+}
+
+.hero-bottom p {
+  max-width: 330px;
+  color: #b7b5ba;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.scroll-cue {
+  font: 10px var(--mono);
+  letter-spacing: .15em;
+  color: #aaa;
+}
+
+
+/* ==========================================================
+   6. CONTENTS (TABLE OF CONTENTS)
+   ========================================================== */
+#contents {
+  min-height: 75vh;
+}
+
+.contents-title {
+  font: 900 clamp(3.5rem, 10vw, 10rem)/.85 var(--display);
+  margin: 20px 0 55px;
+  letter-spacing: -.03em;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 900px;
+}
+
+.toc-grid a {
+  border: 1px solid #d7d5da;
+  border-radius: 999px;
+  padding: 17px 20px;
+  text-align: center;
+  font: 600 14px var(--display);
+  letter-spacing: .05em;
+  transition:
+    background .3s,
+    color .3s,
+    transform .3s;
+}
+
+.toc-grid a:hover {
+  background: var(--paper);
+  color: var(--bg);
+  transform: translateY(-4px);
+}
+
+
+/* ==========================================================
+   7. INTRODUCTION (SPLIT LAYOUT, PHOTO FRAME, NAME TAG)
+   ========================================================== */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr);
+  gap: 6vw;
+  align-items: center;
+}
+
+.copy {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #cfccd1;
+  max-width: 650px;
+}
+
+.copy p {
+  margin: 0 0 20px;
+}
+
+/* Photo frame */
+.photo-frame {
+  position: relative;
+  border: 1px solid #777;
+  border-radius: 4px;
+  padding: 10px;
+  background: #1c1c20;
+  transform: rotate(1.2deg);
+  box-shadow: 16px 18px 0 #ffffff0b;
+}
+
+/* Hanya geser frame di section Introduction */
+.intro .photo-frame {
+  top: 60px;
+  max-width: 340px;
+  margin-left: auto;
+}
+
+.page-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+  transition:
+    filter .5s,
+    transform .5s;
+}
+
+.photo-frame:hover .page-art {
+  filter: grayscale(.15);
+  transform: scale(1.015);
+}
+
+.frame-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+  color: #aaa;
+}
+
+/* Name tag */
+.name-tag {
+  position: absolute;
+  right: calc(8vw - 70px);
+  top: -115px;
+  z-index: 3;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  transform: translate3d(0, 0, 0) rotate(-5deg);
+  will-change: transform;
+}
+
+.name-tag:active {
+  cursor: grabbing;
+}
+
+.tag-card {
+  background: #e9e8eb;
+  color: #111;
+  padding: 13px 18px 12px;
+  box-shadow: 7px 8px 0 #ffffff27;
+  min-width: 170px;
+}
+
+.tag-card small {
+  font: 9px var(--mono);
+  letter-spacing: .16em;
+}
+
+.tag-card strong {
+  display: block;
+  font: 700 27px/.95 var(--display);
+  margin-top: 8px;
+}
+
+.tag-card em {
+  display: block;
+  font: 9px var(--mono);
+  font-style: normal;
+  margin-top: 8px;
+  letter-spacing: .12em;
+}
+
+
+/* ==========================================================
+   8. ABOUT & VINYL PLAYER
+   ========================================================== */
+#about {
+  min-height: 100vh;
+  padding-top: 150px;
+}
+
+.about-title {
+  font: 900 clamp(3.6rem, 10vw, 10rem)/.8 var(--display);
+  letter-spacing: -.04em;
+  margin: 0 0 55px;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7vw;
+  align-items: center;
+}
+
+.about-text {
+  max-width: 560px;
+}
+
+.about-text h3 {
+  font: 700 24px var(--display);
+  letter-spacing: .04em;
+  margin: 0 0 12px;
+}
+
+.about-text p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #c8c6ca;
+}
+
+/* Vinyl */
+.vinyl-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.vinyl {
+  width: min(32vw, 300px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  border: 1px solid #4b4a4e;
+  background: repeating-radial-gradient(circle at center, #111 0 5px, #242428 6px 7px, #101012 8px 11px);
+  box-shadow:
+    0 0 50px #000,
+    inset 0 0 20px #000;
+  cursor: pointer;
+  transition: transform .4s;
+}
+
+.vinyl:before {
+  content: "";
+  position: absolute;
+  inset: 37%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ecebed 0 4%, #69676c 5% 9%, #17171a 10% 100%);
+  border: 1px solid #888;
+}
+
+.vinyl:after {
+  content: "ALWAYS · DANIEL CAESAR";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 8px var(--mono);
+  letter-spacing: .1em;
+  color: #eee;
+  white-space: nowrap;
+}
+
+.vinyl.playing {
+  animation: spin 3s linear infinite;
+}
+
+.vinyl:hover {
+  box-shadow:
+    0 0 70px #ffffff20,
+    inset 0 0 20px #000;
+}
+
+.play-note {
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+  color: #aaa;
+  max-width: 125px;
+  line-height: 1.8;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spotify-player {
+  width: 100%;
+  max-width: 390px;
+  height: 82px;
+  border: 0;
+  border-radius: 12px;
+  display: none;
+}
+
+.spotify-player.visible {
+  display: block;
+}
+
+
+/* ==========================================================
+   9. EDUCATION (TIMELINE)
+   ========================================================== */
+.timeline {
+  display: grid;
+  gap: 28px;
+  max-width: 1050px;
+}
+
+.edu-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+
+.edu-row h3 {
+  font: 700 28px var(--display);
+  margin: 0 0 8px;
+}
+
+.edu-row p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #c2c0c5;
+  margin: 0;
+}
+
+.edu-year {
+  font: 10px var(--mono);
+  letter-spacing: .14em;
+  color: #999;
+}
+
+
+/* ==========================================================
+   10. SKILLS
+   ========================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px 6vw;
+  margin-top: 45px;
+}
+
+.skill h3 {
+  display: inline-block;
+  border: 1px solid #aaa;
+  border-radius: 99px;
+  padding: 10px 24px;
+  font: 500 16px var(--display);
+  letter-spacing: .08em;
+}
+
+.skill p {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #c4c2c7;
+  max-width: 450px;
+}
+
+
+/* ==========================================================
+   11. PROJECTS & POSTERS
+   ========================================================== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 45px;
+}
+
+.project {
+  border: 1px solid #454449;
+  padding: 15px;
+  background: #151518;
+  transition:
+    transform .35s,
+    border-color .35s;
+}
+
+.project:hover {
+  transform: translateY(-7px);
+  border-color: #aaa;
+}
+
+.project-image {
+  height: 240px;
+  background: #222;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition:
+    transform .6s,
+    filter .6s;
+}
+
+.project:hover img {
+  transform: scale(1.04);
+  filter: grayscale(.2);
+}
+
+.project h3 {
+  font: 700 28px var(--display);
+  margin: 18px 0 5px;
+}
+
+.project p {
+  font-size: 12px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+  border-bottom: 1px solid #888;
+  padding-bottom: 6px;
+}
+
+/* Catatan kecil di bawah tombol (tambahan baru) */
+.project-note {
+  display: block;
+  margin-top: 16px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* Poster */
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.poster-grid img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  filter: grayscale(1);
+  border: 1px solid #555;
+}
+
+
+/* ==========================================================
+   12. CONTACT & FOOTER
+   ========================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 55px;
+}
+
+.contact-item {
+  border-top: 1px solid #555;
+  padding: 20px 0;
+}
+
+.contact-item small {
+  font: 10px var(--mono);
+  letter-spacing: .16em;
+  color: #999;
+}
+
+.contact-item a {
+  display: block;
+  font: clamp(18px, 3vw, 30px) var(--display);
+  margin-top: 10px;
+  transition: color .2s;
+}
+
+.contact-item a:hover {
+  color: #aaa;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 8vw;
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+  color: #888;
+}
+
+
+/* ==========================================================
+   13. RESPONSIVE (MAX 760PX)
+   ========================================================== */
+@media (max-width: 760px) {
+
+  /* Topbar */
+  .topbar {
+    padding: 14px 5vw;
+  }
+
+  .topbar nav {
+    gap: 10px;
+  }
+
+  .topbar nav a {
+    font-size: 8px;
+  }
+
+  /* Section base */
+  section {
+    padding: 110px 6vw 75px;
+  }
+
+  .chapter-number {
+    top: 90px;
+  }
+
+  /* Home */
+  .hero-meta {
+    top: 90px;
+    right: 6vw;
+  }
+
+  .hero-title {
+    font-size: 22vw;
+  }
+
+  .hero-bottom {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  /* Contents */
+  .toc-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Layouts jadi 1 kolom */
+  .split,
+  .about-layout,
+  .skills-grid,
+  .projects,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Name tag */
+  .name-tag {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin: 20px 0 25px;
+    width: max-content;
+  }
+
+  /* About */
+  .vinyl {
+    width: 220px;
+  }
+
+  .about-title {
+    margin-bottom: 30px;
+  }
+
+  /* Education */
+  .edu-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  /* Projects */
+  .project-image {
+    height: 210px;
+  }
+
+  .poster-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ==========================================================
+   14. REDUCED MOTION
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
